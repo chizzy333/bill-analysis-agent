@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.envrc
+mysql-runtime/
+storage/
+testfile/
+*.pyc
+*.log
+dist/
+build/

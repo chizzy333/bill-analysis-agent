@@ -1,0 +1,33 @@
+ruleset_id: ruleset_v1
+description: MVP deterministic anomaly rules for bill analysis.
+rules:
+  - rule_id: RULE_MISSING_BUSINESS_GROUP
+    anomaly_type: unassigned_business_group
+    severity: medium
+    condition: business_group is null, blank, 未归集, 未分配, unknown, or UNKNOWN
+    evidence_fields:
+      - business_group
+      - resource_type
+      - affected_records
+      - amount
+    suggested_action: 确认资源归属并补齐企业项目或成本中心。
+  - rule_id: RULE_MISSING_TAGS
+    anomaly_type: missing_tags
+    severity: low
+    condition: tags is null, blank, --, -, {}, or missing
+    evidence_fields:
+      - business_group
+      - resource_type
+      - affected_records
+      - amount
+    suggested_action: 补齐资源标签，至少包含成本中心、环境和负责人等治理标签。
+  - rule_id: RULE_MISSING_OWNER
+    anomaly_type: missing_owner
+    severity: low
+    condition: owner is null or blank after checking owner field and Owner tag
+    evidence_fields:
+      - business_group
+      - resource_type
+      - affected_records
+      - amount
+    suggested_action: 补充负责人字段或在资源标签中维护 Owner。
